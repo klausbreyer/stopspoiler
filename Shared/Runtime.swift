@@ -10,7 +10,7 @@ enum Runtime {
 
     // The app and monitor can wake together. Persist and apply the same locked snapshot.
     @discardableResult
-    static func update(at now: Date, simulated: Bool = false, fixture: Bool = false,
+    static func update(at now: Date, fixture: Bool = false,
                        mutate: (inout ProtectionState) throws -> Void = { _ in }) throws -> ProtectionState {
         guard let directory = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group) else {
             throw ProtectionError.storage
@@ -45,14 +45,12 @@ enum Runtime {
         if previous != state || !FileManager.default.fileExists(atPath: file.path) {
             try JSONEncoder().encode(state).write(to: file, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
         }
-        if !simulated {
+        if !fixture {
             let store = ManagedSettingsStore(named: .init("stopspoiler"))
             // Remove the previous version's system web filter and bundle-ID restrictions.
             store.webContent.blockedByFilter = nil
             store.application.blockedApplications = nil
             store.shield.applications = state.shieldedApps.isEmpty ? nil : state.shieldedApps
-        }
-        if !fixture {
             let rules = try SafariRules.data(for: state.safariDomains)
             let url = try SafariRules.file("safari-rules.json")
             if (try? Data(contentsOf: url)) != rules {

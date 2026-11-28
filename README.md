@@ -28,7 +28,7 @@ Jede Liste hat eine eigene Datei. Für eine Änderung bestehender Sportarten rei
 
 Öffne `StopSpoiler.xcodeproj` und wähle das Scheme **StopSpoiler**. Die App unterstützt iPhones ab iOS 17. **Product › Test** prüft unter anderem die native Einrichtung, zeitgesteuerte Sperren, überlappende Sportlisten und die Safari-Regeln mit dem WebKit-Compiler. Der UI-Test verwendet die fiktive Sportart [Test](Tests/Fixtures/test.json).
 
-Im Debug-Simulator ist Bildschirmzeit nachgebildet. Der normale Simulator-Build verwendet die echte Safari-Erweiterung. Die isolierte zeitgesteuerte Test-Fixture simuliert auch den Safari-Status. Auf dem iPhone verwendet StopSpoiler den FamilyActivityPicker und speichert ausschließlich die ausgewählten ApplicationTokens. iOS steuert den Monitor beim Gerätegebrauch. Für einen Gerätetest prüfe einen Start bei geschlossener App und die Freigabe bei überlappenden Sessions.
+Der normale Simulator-Build verwendet die echte Safari-Erweiterung und die iOS-Bildschirmzeit-Autorisierung. Für die Autorisierung kann Xcode im Simulator Face ID nachbilden. Nur die isolierte zeitgesteuerte Test-Fixture simuliert die Berechtigungen. Auf dem iPhone verwendet StopSpoiler den FamilyActivityPicker und speichert ausschließlich die ausgewählten ApplicationTokens. iOS steuert den Monitor beim Gerätegebrauch. Für einen Gerätetest prüfe einen Start bei geschlossener App und die Freigabe bei überlappenden Sessions.
 
 ## Signierung und TestFlight
 

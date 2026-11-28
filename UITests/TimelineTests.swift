@@ -20,7 +20,7 @@ final class TimelineTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["sky.de"].exists)
         XCTAssertTrue(app.staticTexts["the-race.com"].exists)
         #else
-        throw XCTSkip("This test uses the simulator authorization adapter.")
+        throw XCTSkip("This test runs on an isolated simulator.")
         #endif
     }
 
@@ -47,13 +47,18 @@ final class TimelineTests: XCTestCase {
         XCTAssertTrue(quali.exists)
         quali.tap()
         app.alerts.buttons["Jetzt freigeben"].tap()
-        XCTAssertFalse(quali.exists)
+        waitForRemoval(quali)
         let race = app.buttons["release-test-race"]
         XCTAssertTrue(race.waitForExistence(timeout: 30))
         race.tap()
         app.alerts.buttons["Jetzt freigeben"].tap()
-        XCTAssertFalse(race.exists)
+        waitForRemoval(race)
         app.buttons["details-test"].tap()
         XCTAssertTrue(app.staticTexts["example.org"].exists)
+    }
+
+    private func waitForRemoval(_ element: XCUIElement) {
+        let removed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: element)
+        XCTAssertEqual(XCTWaiter.wait(for: [removed], timeout: 5), .completed)
     }
 }

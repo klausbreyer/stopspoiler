@@ -10,7 +10,6 @@ struct SportSetup: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     @State private var chosen: Set<ApplicationToken>
-    @State private var draft = FamilyActivitySelection(includeEntireCategory: false)
     @State private var picker = false
     @State private var settingsError: String?
 
@@ -50,13 +49,11 @@ struct SportSetup: View {
                     if let settingsError { Text(settingsError) }
                 }
                 Section {
-                    if model.authorized { Label(model.simulated ? "Bildschirmzeit im Simulator" : "Bildschirmzeit erlaubt", systemImage: "checkmark") }
+                    if model.authorized { Label(model.usesFixture ? "Bildschirmzeit im Simulator" : "Bildschirmzeit erlaubt", systemImage: "checkmark") }
                     else { Button("Bildschirmzeit erlauben") { Task { await model.authorize() } } }
                 } footer: { Text("Bildschirmzeit ermöglicht die App-Auswahl und startet den Schutz zum Termin, auch wenn StopSpoiler geschlossen ist.") }
                 Section {
                     Button("Apps auswählen (\(chosen.count))") {
-                        draft = FamilyActivitySelection(includeEntireCategory: false)
-                        draft.applicationTokens = chosen
                         picker = true
                     }.disabled(!model.authorized)
                 } header: { Text(sport.name) }
@@ -74,25 +71,43 @@ struct SportSetup: View {
                 }
             }
             .sheet(isPresented: $picker) {
-                NavigationStack {
-                    FamilyActivityPicker(selection: $draft)
-                        .navigationTitle("Einzelne Apps")
-                        .navigationBarTitleDisplayMode(.inline)
-                        .safeAreaInset(edge: .bottom) {
-                            if !draft.categoryTokens.isEmpty || !draft.webDomainTokens.isEmpty {
-                                Text("Wähle einzelne Apps. Entferne markierte Kategorien und Websites.")
-                                    .font(.footnote).padding().background(.regularMaterial)
-                            }
-                        }
-                        .toolbar {
-                            ToolbarItem(placement: .cancellationAction) { Button("Abbrechen") { picker = false } }
-                            ToolbarItem(placement: .confirmationAction) {
-                                Button("Übernehmen") { chosen = draft.applicationTokens; picker = false }
-                                    .disabled(!draft.categoryTokens.isEmpty || !draft.webDomainTokens.isEmpty)
-                            }
-                        }
-                }
+                IndividualAppPicker(tokens: chosen) { chosen = $0 }
             }
+        }
+    }
+}
+
+struct IndividualAppPicker: View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var draft: FamilyActivitySelection
+    let accept: (Set<ApplicationToken>) -> Void
+
+    init(tokens: Set<ApplicationToken>, accept: @escaping (Set<ApplicationToken>) -> Void) {
+        var selection = FamilyActivitySelection(includeEntireCategory: false)
+        selection.applicationTokens = tokens
+        _draft = State(initialValue: selection)
+        self.accept = accept
+    }
+
+    private var onlyApps: Bool { draft.categoryTokens.isEmpty && draft.webDomainTokens.isEmpty }
+
+    var body: some View {
+        NavigationStack {
+            FamilyActivityPicker(selection: $draft)
+                .navigationTitle("Einzelne Apps")
+                .navigationBarTitleDisplayMode(.inline)
+                .safeAreaInset(edge: .bottom) {
+                    if !onlyApps {
+                        Text("Wähle einzelne Apps. Entferne markierte Kategorien und Websites.")
+                            .font(.footnote).padding().background(.regularMaterial)
+                    }
+                }
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) { Button("Abbrechen") { dismiss() } }
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("Übernehmen") { accept(draft.applicationTokens); dismiss() }.disabled(!onlyApps)
+                    }
+                }
         }
     }
 }

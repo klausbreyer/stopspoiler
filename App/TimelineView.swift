@@ -107,7 +107,7 @@ struct TimelineView: View {
                     if state.enabledSince.isEmpty, let first = state.windows.first(where: { $0.event.startsAt > model.now }) {
                         Section("Nächster Start im Kalender") { SessionRow(window: first, active: false) }
                     }
-                    if model.simulated {
+                    if model.usesFixture {
                         Label("Bildschirmzeit wird im Simulator nachgebildet.", systemImage: "iphone")
                             .foregroundStyle(.secondary).font(.footnote)
                     }
@@ -168,13 +168,17 @@ private struct SportDetail: View {
     let sport: Sport
     @ObservedObject var model: TimelineModel
     @State private var editing = false
+    @State private var needsSetup = false
     var body: some View {
         List {
             Section("Websites") {
                 ForEach(sport.domains, id: \.self) { Text($0) }
             }
             Section("Apps auf diesem iPhone") {
-                Button("Apps auswählen (\(model.apps(for: sport.id).count))") { editing = true }
+                Button("Apps auswählen (\(model.apps(for: sport.id).count))") {
+                    if model.authorized { editing = true } else { needsSetup = true }
+                }
+                if let issue = model.issue { Text(issue).font(.footnote) }
             }
             Section("Termine") {
                 ForEach(sport.events.sorted { $0.startsAt < $1.startsAt }.filter { ($0.endsAt ?? $0.startsAt) >= Calendar.current.startOfDay(for: model.now) }) { session in
@@ -186,6 +190,11 @@ private struct SportDetail: View {
             }
             if !model.usesFixture { Link("Sportliste auf GitHub", destination: Catalog.source(sport.id)) }
         }.navigationTitle(sport.name)
-        .sheet(isPresented: $editing) { SportSetup(sport: sport, model: model, activate: false) }
+        .sheet(isPresented: $editing) {
+            IndividualAppPicker(tokens: model.apps(for: sport.id)) { tokens in
+                _ = model.save(tokens, for: sport, enable: false)
+            }
+        }
+        .sheet(isPresented: $needsSetup) { SportSetup(sport: sport, model: model, activate: false) }
     }
 }

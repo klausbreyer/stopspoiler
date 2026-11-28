@@ -16,30 +16,28 @@ final class TimelineModel: ObservableObject {
     @Published var safariApplied = false
     @Published var safariFailed = false
     private var safariRevision = 0
-    let simulated: Bool
     let usesFixture: Bool
     private let clockOffset: TimeInterval
     private var lastAttempt: Date?
     private var refreshing = false
+    private var restoredAuthorization = false
     var now: Date { Date().addingTimeInterval(clockOffset) }
 
     init() {
         #if DEBUG && targetEnvironment(simulator)
         let env = ProcessInfo.processInfo.environment
-        simulated = true
         usesFixture = env["STOPSPOILER_TEST_CATALOG"] != nil
-        clockOffset = env["STOPSPOILER_TEST_NOW"].flatMap(ISO8601DateFormatter().date(from:))?.timeIntervalSinceNow ?? 0
+        clockOffset = usesFixture ? (env["STOPSPOILER_TEST_NOW"].flatMap(ISO8601DateFormatter().date(from:))?.timeIntervalSinceNow ?? 0) : 0
         if let encoded = env["STOPSPOILER_TEST_CATALOG"], let data = Data(base64Encoded: encoded) {
             do {
                 let fixture = try Catalog.read(data)
-                state = try Runtime.update(at: now, simulated: true, fixture: true) { s in
+                state = try Runtime.update(at: now, fixture: true) { s in
                     if env["STOPSPOILER_TEST_RESET"] == "1" { s = ProtectionState(catalog: fixture) }
                     s.catalog = fixture
                 }
             } catch { issue = error.localizedDescription }
         }
         #else
-        simulated = false
         usesFixture = false
         clockOffset = 0
         #endif
@@ -47,15 +45,15 @@ final class TimelineModel: ObservableObject {
 
     @discardableResult
     func reconcile(_ change: (inout ProtectionState) throws -> Void = { _ in }) -> Bool {
-        authorized = simulated || AuthorizationCenter.shared.authorizationStatus == .approved
+        authorized = usesFixture || AuthorizationCenter.shared.authorizationStatus == .approved
         do {
             let instant = now
-            let snapshot = try Runtime.update(at: instant, simulated: simulated, fixture: usesFixture, mutate: change)
+            let snapshot = try Runtime.update(at: instant, fixture: usesFixture, mutate: change)
             evaluatedAt = instant
             state = snapshot
             refreshSafari()
             do {
-                if authorized && !simulated { try Runtime.schedule(snapshot, at: instant) }
+                if authorized && !usesFixture { try Runtime.schedule(snapshot, at: instant) }
                 issue = nil
             } catch { issue = "Startplanung fehlgeschlagen. Ziehe zum erneuten Planen die Zeitleiste nach unten. " + error.localizedDescription }
             return true
@@ -64,6 +62,13 @@ final class TimelineModel: ObservableObject {
 
     func refresh(force: Bool = false) async {
         reconcile()
+        // Family Controls starts at notDetermined each launch, including for an approved app.
+        if !usesFixture, !restoredAuthorization, let state,
+           !state.enabledSince.isEmpty || state.selectedApps != nil,
+           AuthorizationCenter.shared.authorizationStatus == .notDetermined {
+            restoredAuthorization = true
+            await authorize()
+        }
         guard !usesFixture, !refreshing,
               force || lastAttempt.map({ Date().timeIntervalSince($0) > 300 }) != false else { return }
         refreshing = true
@@ -108,7 +113,7 @@ final class TimelineModel: ObservableObject {
         busy = true
         defer { busy = false }
         do {
-            if !simulated { try await AuthorizationCenter.shared.requestAuthorization(for: .individual) }
+            if !usesFixture { try await AuthorizationCenter.shared.requestAuthorization(for: .individual) }
             reconcile()
         } catch { issue = "Bildschirmzeit-Zugriff fehlt. Erlaube den Zugriff in den Einstellungen." }
     }
