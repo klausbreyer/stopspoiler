@@ -16,6 +16,11 @@ final class ProtectionMonitor: DeviceActivityMonitor {
     private func reconcile() {
         do {
             try Runtime.update(at: Date())
+            Runtime.reloadSafari { applied in
+                if !applied {
+                    Logger(subsystem: "de.klausbreyer.stopspoiler", category: "monitor").error("Safari reload pending")
+                }
+            }
         } catch {
             Logger(subsystem: "de.klausbreyer.stopspoiler", category: "monitor")
                 .error("Could not reconcile protection: \(error.localizedDescription, privacy: .public)")

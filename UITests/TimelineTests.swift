@@ -7,14 +7,16 @@ final class TimelineTests: XCTestCase {
         app.launchArguments = ["-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
         app.launch()
         let selection = app.switches["sport-f1"].switches.firstMatch
-        XCTAssertTrue(selection.waitForExistence(timeout: 8))
-        if selection.value as? String == "1" {
+        for _ in 0..<6 where !selection.exists || !selection.isHittable { app.swipeUp() }
+        XCTAssertTrue(selection.waitForExistence(timeout: 5))
+        if selection.value as? String != "1" {
             selection.tap()
-            app.alerts.buttons["Ausschalten"].tap()
+            XCTAssertTrue(app.navigationBars["Schutz einrichten"].waitForExistence(timeout: 4))
+            XCTAssertTrue(app.buttons["Apps auswählen (0)"].exists)
+            app.buttons["Abbrechen"].tap()
+            XCTAssertEqual(selection.value as? String, "0")
         }
-        selection.tap()
-        XCTAssertEqual(selection.value as? String, "1")
-        app.buttons["Sperrliste und Termine"].tap()
+        app.buttons["details-f1"].tap()
         XCTAssertTrue(app.staticTexts["sky.de"].exists)
         XCTAssertTrue(app.staticTexts["the-race.com"].exists)
         #else
@@ -31,6 +33,7 @@ final class TimelineTests: XCTestCase {
         app.launchArguments = ["-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
         app.launch()
         app.switches["sport-test"].switches.firstMatch.tap()
+        app.buttons["Schutz aktivieren"].tap()
         let quali = app.buttons["release-test-quali"]
         XCTAssertFalse(quali.exists)
         XCTAssertTrue(quali.waitForExistence(timeout: 22))
@@ -50,7 +53,7 @@ final class TimelineTests: XCTestCase {
         race.tap()
         app.alerts.buttons["Jetzt freigeben"].tap()
         XCTAssertFalse(race.exists)
-        app.buttons["Sperrliste und Termine"].tap()
+        app.buttons["details-test"].tap()
         XCTAssertTrue(app.staticTexts["example.org"].exists)
     }
 }

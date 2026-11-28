@@ -53,10 +53,9 @@ if __name__ == "__main__":
         raise ValueError("Empty official calendar")
     with ThreadPoolExecutor(max_workers=4) as pool:
         rows = [row for group in pool.map(lambda slug: sessions(base, slug), slugs) for row in group]
-    path = ROOT / "Catalog/catalog.json"
-    data = json.loads(path.read_text())
-    sport = next(s for s in data["sports"] if s["id"] == "f1")
+    path = ROOT / "Catalog/sports/f1.json"
+    sport = json.loads(path.read_text())
     retained = [e for e in sport["events"] if not e["id"].startswith(f"{year}-")]
     sport["events"] = sorted(retained + rows, key=lambda e: e["startsAt"])
-    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+    path.write_text(json.dumps(sport, indent=2, ensure_ascii=False) + "\n")
     print(f"{len(rows)} official sessions from {len(slugs)} rounds")

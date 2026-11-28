@@ -1,11 +1,11 @@
 import Foundation
+import ManagedSettings
 
 struct ProtectionWindow: Codable, Equatable, Identifiable {
     let sportID: String
     let sportName: String
     let event: Session
     let domains: [String]
-    let apps: [ListedApp]
     var id: String { sportID + "/" + event.id }
 }
 
@@ -14,12 +14,22 @@ struct ProtectionState: Codable, Equatable {
     var enabledSince: [String: Date] = [:]
     var released: Set<String> = []
     var active: [ProtectionWindow] = []
+    var splitCatalog: Bool?
     var fetchedAt: Date?
+    // Optional for migration of Build 1 state. Tokens stay in the local app group.
+    var selectedApps: [String: Set<ApplicationToken>]?
+
+    var shieldedApps: Set<ApplicationToken> {
+        Set(active.flatMap { selectedApps?[$0.sportID] ?? [] })
+    }
+
+    var safariDomains: Set<String> { Set(active.flatMap(\.domains)) }
+
 
     var windows: [ProtectionWindow] {
         catalog.sports.flatMap { sport in
             sport.events.map { ProtectionWindow(sportID: sport.id, sportName: sport.name, event: $0,
-                                                domains: sport.domains, apps: sport.apps) }
+                                                domains: sport.domains) }
         }.sorted { $0.event.startsAt < $1.event.startsAt }
     }
 
@@ -32,7 +42,7 @@ struct ProtectionState: Codable, Equatable {
         active = active.map { window in
             guard let sport = latest.sports.first(where: { $0.id == window.sportID }) else { return window }
             return ProtectionWindow(sportID: sport.id, sportName: sport.name, event: window.event,
-                                    domains: sport.domains, apps: sport.apps)
+                                    domains: sport.domains)
         }
     }
 
