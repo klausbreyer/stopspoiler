@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "sports": [{
+    "id": "test", "name": "Test", "domains": ["example.org"], "apps": [],
+    "events": [
+      {"id":"test-quali","title":"Qualifying","meeting":"Testpokal","startsAt":"2030-06-15T14:00:00Z","endsAt":"2030-06-15T14:01:00Z","source":"https://example.org/test"},
+      {"id":"test-race","title":"Rennen","meeting":"Testpokal","startsAt":"2030-06-15T14:02:00Z","endsAt":"2030-06-15T14:03:00Z","source":"https://example.org/test"}
+    ]
+  }]
+}
