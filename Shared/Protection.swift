@@ -14,7 +14,6 @@ struct ProtectionState: Codable, Equatable {
     var enabledSince: [String: Date] = [:]
     var released: Set<String> = []
     var active: [ProtectionWindow] = []
-    var splitCatalog: Bool?
     var fetchedAt: Date?
     // Optional for migration of Build 1 state. Tokens stay in the local app group.
     var selectedApps: [String: Set<ApplicationToken>]?
