@@ -29,16 +29,8 @@ enum Runtime {
             guard let directory = Bundle.main.resourceURL else { throw ProtectionError.catalog }
             let bundled = try Catalog.load(from: directory) { try Data(contentsOf: $0) }
             state = ProtectionState(catalog: bundled)
-            state.splitCatalog = true
         }
         let previous = state
-        if !fixture && state.splitCatalog != true {
-            guard let directory = Bundle.main.resourceURL else { throw ProtectionError.catalog }
-            state.advance(to: now)
-            state.replaceCatalog(with: try Catalog.load(from: directory) { try Data(contentsOf: $0) })
-            state.splitCatalog = true
-            state.fetchedAt = nil
-        }
         state.advance(to: now)
         try mutate(&state)
         state.advance(to: now)
