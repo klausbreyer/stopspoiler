@@ -19,6 +19,7 @@ private enum Decision: Identifiable {
 struct TimelineView: View {
     @ObservedObject var model: TimelineModel
     @State private var decision: Decision?
+    @State private var setup: Sport?
     private var next: [ProtectionWindow] { model.state?.upcoming(at: model.evaluatedAt) ?? [] }
 
     var body: some View {
@@ -26,22 +27,37 @@ struct TimelineView: View {
             List {
                 if let state = model.state {
                     if let issue = model.issue { Label(issue, systemImage: "exclamationmark.triangle") }
-                    if !model.authorized && !state.enabledSince.isEmpty {
+                    if model.safariFailed {
                         Section {
-                            Label("Bildschirmzeit-Zugriff fehlt", systemImage: "lock.open")
-                            Button("Zugriff erlauben") {
-                                if let id = state.enabledSince.keys.first { Task { await model.enable(id) } }
+                            Text("Safari hat die geänderten Regeln noch nicht übernommen.")
+                            Button("Safari-Regeln erneut laden") { model.reconcile() }
+                        }
+                    }
+                    if !state.enabledSince.isEmpty && (!model.safariEnabled || !model.authorized) {
+                        Section {
+                            Button {
+                                setup = state.catalog.sports.first { state.enabledSince[$0.id] != nil }
+                            } label: {
+                                Label(!model.authorized ? "Bildschirmzeit einrichten" : "Safari-Schutz einrichten", systemImage: "gearshape")
                             }
                         }
                     }
                     if !state.active.isEmpty {
-                        Section(model.authorized ? "Bis zur Freigabe geschützt" : "Schutz ausstehend") {
+                        Section("Gestartete Sessions") {
                             ForEach(state.active.sorted { $0.event.startsAt > $1.event.startsAt }) { window in
                                 VStack(alignment: .leading, spacing: 8) {
-                                    SessionRow(window: window, active: model.authorized)
-                                    Text((window.domains + window.apps.map(\.name)).joined(separator: ", "))
+                                    SessionRow(window: window, active: model.safariApplied && model.authorized)
+                                    Text(model.safariEnabled && model.safariApplied ? "Safari: " + window.domains.joined(separator: ", ") : "Safari-Schutz ausstehend")
                                         .font(.footnote).foregroundStyle(.secondary)
-                                    Button("Freigeben") { decision = .release(window) }
+                                    if !model.apps(for: window.sportID).isEmpty {
+                                        Text("Ausgewählte Apps: \(model.apps(for: window.sportID).count)")
+                                            .font(.footnote)
+                                    }
+                                    Button { decision = .release(window) } label: {
+                                        Text("Freigeben")
+                                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                                            .contentShape(Rectangle())
+                                    }
                                         .buttonStyle(.borderless)
                                         .accessibilityIdentifier("release-" + window.event.id)
                                 }.padding(.vertical, 4)
@@ -64,15 +80,19 @@ struct TimelineView: View {
                     Section {
                         ForEach(state.catalog.sports) { sport in
                             Toggle(isOn: Binding(get: { state.enabledSince[sport.id] != nil }, set: { enabled in
-                                if enabled { Task { await model.enable(sport.id) } }
+                                if enabled {
+                                    if state.selectedApps?[sport.id] != nil && model.authorized && model.safariEnabled {
+                                        _ = model.save(model.apps(for: sport.id), for: sport, enable: true)
+                                    } else { setup = sport }
+                                }
                                 else { decision = .disable(sport.id, sport.name) }
                             })) { Text(sport.name) }
                             .disabled(model.busy)
                             .accessibilityIdentifier("sport-" + sport.id)
-                            NavigationLink { SportDetail(sport: sport, now: model.now, showsSource: !model.usesFixture) } label: {
+                            NavigationLink { SportDetail(sport: sport, model: model) } label: {
                                 Label("Sperrliste und Termine", systemImage: "list.bullet")
                                     .font(.subheadline)
-                            }
+                            }.accessibilityIdentifier("details-" + sport.id)
                         }
                         // A removed sport can still have an active lock or subscription.
                         ForEach(state.enabledSince.keys.filter { id in !state.catalog.sports.contains { $0.id == id } }.sorted(), id: \.self) { id in
@@ -87,8 +107,8 @@ struct TimelineView: View {
                     if state.enabledSince.isEmpty, let first = state.windows.first(where: { $0.event.startsAt > model.now }) {
                         Section("Nächster Start im Kalender") { SessionRow(window: first, active: false) }
                     }
-                    if model.simulated {
-                        Label("Simulatortest mit nachgebildeter Gerätesperre", systemImage: "iphone")
+                    if model.usesFixture {
+                        Label("Bildschirmzeit wird im Simulator nachgebildet.", systemImage: "iphone")
                             .foregroundStyle(.secondary).font(.footnote)
                     }
                     Section {
@@ -105,6 +125,9 @@ struct TimelineView: View {
                 }
             }
             .navigationTitle("Zeitleiste")
+            .sheet(item: $setup) { sport in
+                SportSetup(sport: sport, model: model, activate: true)
+            }
             .refreshable { await model.refresh(force: true) }
             .task(id: next.first?.event.startsAt) { await model.waitForNextStart(next.first?.event.startsAt) }
             .alert(item: $decision) { item in
@@ -143,23 +166,35 @@ private struct SessionRow: View {
 
 private struct SportDetail: View {
     let sport: Sport
-    let now: Date
-    let showsSource: Bool
+    @ObservedObject var model: TimelineModel
+    @State private var editing = false
+    @State private var needsSetup = false
     var body: some View {
         List {
             Section("Websites") {
                 ForEach(sport.domains, id: \.self) { Text($0) }
             }
-            if !sport.apps.isEmpty { Section("Apps") { ForEach(sport.apps) { Text($0.name) } } }
+            Section("Apps auf diesem iPhone") {
+                Button("Apps auswählen (\(model.apps(for: sport.id).count))") {
+                    if model.authorized { editing = true } else { needsSetup = true }
+                }
+                if let issue = model.issue { Text(issue).font(.footnote) }
+            }
             Section("Termine") {
-                ForEach(sport.events.sorted { $0.startsAt < $1.startsAt }.filter { $0.endsAt >= Calendar.current.startOfDay(for: now) }) { session in
+                ForEach(sport.events.sorted { $0.startsAt < $1.startsAt }.filter { ($0.endsAt ?? $0.startsAt) >= Calendar.current.startOfDay(for: model.now) }) { session in
                     VStack(alignment: .leading, spacing: 4) {
                         Text("\(session.title) · \(session.meeting)").font(.headline)
                         Text(session.startsAt.formatted(date: .abbreviated, time: .shortened)).foregroundStyle(.secondary)
                     }
                 }
             }
-            if showsSource { Link("Quelldaten auf GitHub", destination: Catalog.remote) }
+            if !model.usesFixture { Link("Sportliste auf GitHub", destination: Catalog.source(sport.id)) }
         }.navigationTitle(sport.name)
+        .sheet(isPresented: $editing) {
+            IndividualAppPicker(tokens: model.apps(for: sport.id)) { tokens in
+                _ = model.save(tokens, for: sport, enable: false)
+            }
+        }
+        .sheet(isPresented: $needsSetup) { SportSetup(sport: sport, model: model, activate: false) }
     }
 }

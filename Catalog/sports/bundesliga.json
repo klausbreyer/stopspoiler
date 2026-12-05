@@ -1,0 +1,514 @@
+{
+  "id": "bundesliga",
+  "name": "Fußball · Bundesliga",
+  "domains": [
+    "sky.de",
+    "kicker.de"
+  ],
+  "events": [
+    {
+      "id": "2026-27-sv-werder-bremen-vs-borussia-moenchengladbach",
+      "title": "SV Werder Bremen gegen Borussia Mönchengladbach",
+      "meeting": "11. Spieltag",
+      "startsAt": "2026-11-27T19:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/11"
+    },
+    {
+      "id": "2026-27-sc-paderborn-07-vs-fc-schalke-04",
+      "title": "SC Paderborn 07 gegen FC Schalke 04",
+      "meeting": "11. Spieltag",
+      "startsAt": "2026-11-28T14:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/11"
+    },
+    {
+      "id": "2026-27-1-fc-koeln-vs-sv-elversberg",
+      "title": "1. FC Köln gegen SV Elversberg",
+      "meeting": "11. Spieltag",
+      "startsAt": "2026-11-28T14:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/11"
+    },
+    {
+      "id": "2026-27-hamburger-sv-vs-fc-bayern-muenchen",
+      "title": "Hamburger SV gegen FC Bayern München",
+      "meeting": "11. Spieltag",
+      "startsAt": "2026-11-28T14:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/11"
+    },
+    {
+      "id": "2026-27-1-fsv-mainz-05-vs-1-fc-union-berlin",
+      "title": "1. FSV Mainz 05 gegen 1. FC Union Berlin",
+      "meeting": "11. Spieltag",
+      "startsAt": "2026-11-28T14:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/11"
+    },
+    {
+      "id": "2026-27-vfb-stuttgart-vs-eintracht-frankfurt",
+      "title": "VfB Stuttgart gegen Eintracht Frankfurt",
+      "meeting": "11. Spieltag",
+      "startsAt": "2026-11-28T17:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/11"
+    },
+    {
+      "id": "2026-27-sport-club-freiburg-vs-rb-leipzig",
+      "title": "Sport-Club Freiburg gegen RB Leipzig",
+      "meeting": "11. Spieltag",
+      "startsAt": "2026-11-29T14:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/11"
+    },
+    {
+      "id": "2026-27-tsg-hoffenheim-vs-fc-augsburg",
+      "title": "TSG Hoffenheim gegen FC Augsburg",
+      "meeting": "11. Spieltag",
+      "startsAt": "2026-11-29T16:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/11"
+    },
+    {
+      "id": "2026-27-borussia-dortmund-vs-bayer-04-leverkusen",
+      "title": "Borussia Dortmund gegen Bayer 04 Leverkusen",
+      "meeting": "11. Spieltag",
+      "startsAt": "2026-11-29T18:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/11"
+    },
+    {
+      "id": "2026-27-fc-bayern-muenchen-vs-sc-paderborn-07",
+      "title": "FC Bayern München gegen SC Paderborn 07",
+      "meeting": "12. Spieltag",
+      "startsAt": "2026-12-04T19:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/12"
+    },
+    {
+      "id": "2026-27-1-fc-union-berlin-vs-hamburger-sv",
+      "title": "1. FC Union Berlin gegen Hamburger SV",
+      "meeting": "12. Spieltag",
+      "startsAt": "2026-12-05T14:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/12"
+    },
+    {
+      "id": "2026-27-fc-augsburg-vs-1-fc-koeln",
+      "title": "FC Augsburg gegen 1. FC Köln",
+      "meeting": "12. Spieltag",
+      "startsAt": "2026-12-05T14:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/12"
+    },
+    {
+      "id": "2026-27-sport-club-freiburg-vs-tsg-hoffenheim",
+      "title": "Sport-Club Freiburg gegen TSG Hoffenheim",
+      "meeting": "12. Spieltag",
+      "startsAt": "2026-12-05T14:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/12"
+    },
+    {
+      "id": "2026-27-bayer-04-leverkusen-vs-borussia-moenchengladbach",
+      "title": "Bayer 04 Leverkusen gegen Borussia Mönchengladbach",
+      "meeting": "12. Spieltag",
+      "startsAt": "2026-12-05T14:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/12"
+    },
+    {
+      "id": "2026-27-rb-leipzig-vs-1-fsv-mainz-05",
+      "title": "RB Leipzig gegen 1. FSV Mainz 05",
+      "meeting": "12. Spieltag",
+      "startsAt": "2026-12-05T14:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/12"
+    },
+    {
+      "id": "2026-27-eintracht-frankfurt-vs-sv-werder-bremen",
+      "title": "Eintracht Frankfurt gegen SV Werder Bremen",
+      "meeting": "12. Spieltag",
+      "startsAt": "2026-12-05T17:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/12"
+    },
+    {
+      "id": "2026-27-fc-schalke-04-vs-borussia-dortmund",
+      "title": "FC Schalke 04 gegen Borussia Dortmund",
+      "meeting": "12. Spieltag",
+      "startsAt": "2026-12-06T14:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/12"
+    },
+    {
+      "id": "2026-27-sv-elversberg-vs-vfb-stuttgart",
+      "title": "SV Elversberg gegen VfB Stuttgart",
+      "meeting": "12. Spieltag",
+      "startsAt": "2026-12-06T16:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/12"
+    },
+    {
+      "id": "2026-27-hamburger-sv-vs-fc-schalke-04",
+      "title": "Hamburger SV gegen FC Schalke 04",
+      "meeting": "13. Spieltag",
+      "startsAt": "2026-12-11T19:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/13"
+    },
+    {
+      "id": "2026-27-sc-paderborn-07-vs-sv-elversberg",
+      "title": "SC Paderborn 07 gegen SV Elversberg",
+      "meeting": "13. Spieltag",
+      "startsAt": "2026-12-12T14:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/13"
+    },
+    {
+      "id": "2026-27-1-fc-koeln-vs-rb-leipzig",
+      "title": "1. FC Köln gegen RB Leipzig",
+      "meeting": "13. Spieltag",
+      "startsAt": "2026-12-12T14:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/13"
+    },
+    {
+      "id": "2026-27-vfb-stuttgart-vs-1-fc-union-berlin",
+      "title": "VfB Stuttgart gegen 1. FC Union Berlin",
+      "meeting": "13. Spieltag",
+      "startsAt": "2026-12-12T14:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/13"
+    },
+    {
+      "id": "2026-27-borussia-dortmund-vs-fc-augsburg",
+      "title": "Borussia Dortmund gegen FC Augsburg",
+      "meeting": "13. Spieltag",
+      "startsAt": "2026-12-12T14:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/13"
+    },
+    {
+      "id": "2026-27-borussia-moenchengladbach-vs-eintracht-frankfurt",
+      "title": "Borussia Mönchengladbach gegen Eintracht Frankfurt",
+      "meeting": "13. Spieltag",
+      "startsAt": "2026-12-12T17:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/13"
+    },
+    {
+      "id": "2026-27-1-fsv-mainz-05-vs-sport-club-freiburg",
+      "title": "1. FSV Mainz 05 gegen Sport-Club Freiburg",
+      "meeting": "13. Spieltag",
+      "startsAt": "2026-12-13T14:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/13"
+    },
+    {
+      "id": "2026-27-tsg-hoffenheim-vs-fc-bayern-muenchen",
+      "title": "TSG Hoffenheim gegen FC Bayern München",
+      "meeting": "13. Spieltag",
+      "startsAt": "2026-12-13T16:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/13"
+    },
+    {
+      "id": "2026-27-sv-werder-bremen-vs-bayer-04-leverkusen",
+      "title": "SV Werder Bremen gegen Bayer 04 Leverkusen",
+      "meeting": "13. Spieltag",
+      "startsAt": "2026-12-13T18:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/13"
+    },
+    {
+      "id": "2026-27-fc-bayern-muenchen-vs-sv-werder-bremen",
+      "title": "FC Bayern München gegen SV Werder Bremen",
+      "meeting": "14. Spieltag",
+      "startsAt": "2026-12-18T19:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/14"
+    },
+    {
+      "id": "2026-27-sv-elversberg-vs-hamburger-sv",
+      "title": "SV Elversberg gegen Hamburger SV",
+      "meeting": "14. Spieltag",
+      "startsAt": "2026-12-19T14:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/14"
+    },
+    {
+      "id": "2026-27-1-fsv-mainz-05-vs-1-fc-koeln",
+      "title": "1. FSV Mainz 05 gegen 1. FC Köln",
+      "meeting": "14. Spieltag",
+      "startsAt": "2026-12-19T14:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/14"
+    },
+    {
+      "id": "2026-27-fc-augsburg-vs-sc-paderborn-07",
+      "title": "FC Augsburg gegen SC Paderborn 07",
+      "meeting": "14. Spieltag",
+      "startsAt": "2026-12-19T14:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/14"
+    },
+    {
+      "id": "2026-27-bayer-04-leverkusen-vs-eintracht-frankfurt",
+      "title": "Bayer 04 Leverkusen gegen Eintracht Frankfurt",
+      "meeting": "14. Spieltag",
+      "startsAt": "2026-12-19T14:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/14"
+    },
+    {
+      "id": "2026-27-rb-leipzig-vs-borussia-dortmund",
+      "title": "RB Leipzig gegen Borussia Dortmund",
+      "meeting": "14. Spieltag",
+      "startsAt": "2026-12-19T17:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/14"
+    },
+    {
+      "id": "2026-27-sport-club-freiburg-vs-vfb-stuttgart",
+      "title": "Sport-Club Freiburg gegen VfB Stuttgart",
+      "meeting": "14. Spieltag",
+      "startsAt": "2026-12-20T14:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/14"
+    },
+    {
+      "id": "2026-27-1-fc-union-berlin-vs-tsg-hoffenheim",
+      "title": "1. FC Union Berlin gegen TSG Hoffenheim",
+      "meeting": "14. Spieltag",
+      "startsAt": "2026-12-20T16:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/14"
+    },
+    {
+      "id": "2026-27-fc-schalke-04-vs-borussia-moenchengladbach",
+      "title": "FC Schalke 04 gegen Borussia Mönchengladbach",
+      "meeting": "14. Spieltag",
+      "startsAt": "2026-12-20T18:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/14"
+    },
+    {
+      "id": "2026-27-borussia-dortmund-vs-1-fsv-mainz-05",
+      "title": "Borussia Dortmund gegen 1. FSV Mainz 05",
+      "meeting": "15. Spieltag",
+      "startsAt": "2027-01-08T19:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/15"
+    },
+    {
+      "id": "2026-27-sc-paderborn-07-vs-rb-leipzig",
+      "title": "SC Paderborn 07 gegen RB Leipzig",
+      "meeting": "15. Spieltag",
+      "startsAt": "2027-01-09T14:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/15"
+    },
+    {
+      "id": "2026-27-1-fc-koeln-vs-sport-club-freiburg",
+      "title": "1. FC Köln gegen Sport-Club Freiburg",
+      "meeting": "15. Spieltag",
+      "startsAt": "2027-01-09T14:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/15"
+    },
+    {
+      "id": "2026-27-eintracht-frankfurt-vs-fc-schalke-04",
+      "title": "Eintracht Frankfurt gegen FC Schalke 04",
+      "meeting": "15. Spieltag",
+      "startsAt": "2027-01-09T14:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/15"
+    },
+    {
+      "id": "2026-27-tsg-hoffenheim-vs-sv-elversberg",
+      "title": "TSG Hoffenheim gegen SV Elversberg",
+      "meeting": "15. Spieltag",
+      "startsAt": "2027-01-09T14:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/15"
+    },
+    {
+      "id": "2026-27-vfb-stuttgart-vs-fc-augsburg",
+      "title": "VfB Stuttgart gegen FC Augsburg",
+      "meeting": "15. Spieltag",
+      "startsAt": "2027-01-09T14:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/15"
+    },
+    {
+      "id": "2026-27-borussia-moenchengladbach-vs-fc-bayern-muenchen",
+      "title": "Borussia Mönchengladbach gegen FC Bayern München",
+      "meeting": "15. Spieltag",
+      "startsAt": "2027-01-09T17:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/15"
+    },
+    {
+      "id": "2026-27-sv-werder-bremen-vs-1-fc-union-berlin",
+      "title": "SV Werder Bremen gegen 1. FC Union Berlin",
+      "meeting": "15. Spieltag",
+      "startsAt": "2027-01-10T14:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/15"
+    },
+    {
+      "id": "2026-27-hamburger-sv-vs-bayer-04-leverkusen",
+      "title": "Hamburger SV gegen Bayer 04 Leverkusen",
+      "meeting": "15. Spieltag",
+      "startsAt": "2027-01-10T16:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/15"
+    },
+    {
+      "id": "2026-27-rb-leipzig-vs-vfb-stuttgart",
+      "title": "RB Leipzig gegen VfB Stuttgart",
+      "meeting": "16. Spieltag",
+      "startsAt": "2027-01-12T17:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/16"
+    },
+    {
+      "id": "2026-27-1-fc-koeln-vs-borussia-dortmund",
+      "title": "1. FC Köln gegen Borussia Dortmund",
+      "meeting": "16. Spieltag",
+      "startsAt": "2027-01-12T19:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/16"
+    },
+    {
+      "id": "2026-27-1-fsv-mainz-05-vs-tsg-hoffenheim",
+      "title": "1. FSV Mainz 05 gegen TSG Hoffenheim",
+      "meeting": "16. Spieltag",
+      "startsAt": "2027-01-12T19:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/16"
+    },
+    {
+      "id": "2026-27-fc-augsburg-vs-borussia-moenchengladbach",
+      "title": "FC Augsburg gegen Borussia Mönchengladbach",
+      "meeting": "16. Spieltag",
+      "startsAt": "2027-01-12T19:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/16"
+    },
+    {
+      "id": "2026-27-sv-elversberg-vs-eintracht-frankfurt",
+      "title": "SV Elversberg gegen Eintracht Frankfurt",
+      "meeting": "16. Spieltag",
+      "startsAt": "2027-01-13T17:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/16"
+    },
+    {
+      "id": "2026-27-1-fc-union-berlin-vs-sc-paderborn-07",
+      "title": "1. FC Union Berlin gegen SC Paderborn 07",
+      "meeting": "16. Spieltag",
+      "startsAt": "2027-01-13T19:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/16"
+    },
+    {
+      "id": "2026-27-sport-club-freiburg-vs-hamburger-sv",
+      "title": "Sport-Club Freiburg gegen Hamburger SV",
+      "meeting": "16. Spieltag",
+      "startsAt": "2027-01-13T19:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/16"
+    },
+    {
+      "id": "2026-27-fc-bayern-muenchen-vs-bayer-04-leverkusen",
+      "title": "FC Bayern München gegen Bayer 04 Leverkusen",
+      "meeting": "16. Spieltag",
+      "startsAt": "2027-01-13T19:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/16"
+    },
+    {
+      "id": "2026-27-fc-schalke-04-vs-sv-werder-bremen",
+      "title": "FC Schalke 04 gegen SV Werder Bremen",
+      "meeting": "16. Spieltag",
+      "startsAt": "2027-01-14T19:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/16"
+    },
+    {
+      "id": "2026-27-vfb-stuttgart-vs-1-fsv-mainz-05",
+      "title": "VfB Stuttgart gegen 1. FSV Mainz 05",
+      "meeting": "17. Spieltag",
+      "startsAt": "2027-01-15T19:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/17"
+    },
+    {
+      "id": "2026-27-sc-paderborn-07-vs-1-fc-koeln",
+      "title": "SC Paderborn 07 gegen 1. FC Köln",
+      "meeting": "17. Spieltag",
+      "startsAt": "2027-01-16T14:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/17"
+    },
+    {
+      "id": "2026-27-hamburger-sv-vs-fc-augsburg",
+      "title": "Hamburger SV gegen FC Augsburg",
+      "meeting": "17. Spieltag",
+      "startsAt": "2027-01-16T14:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/17"
+    },
+    {
+      "id": "2026-27-borussia-moenchengladbach-vs-1-fc-union-berlin",
+      "title": "Borussia Mönchengladbach gegen 1. FC Union Berlin",
+      "meeting": "17. Spieltag",
+      "startsAt": "2027-01-16T14:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/17"
+    },
+    {
+      "id": "2026-27-tsg-hoffenheim-vs-rb-leipzig",
+      "title": "TSG Hoffenheim gegen RB Leipzig",
+      "meeting": "17. Spieltag",
+      "startsAt": "2027-01-16T14:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/17"
+    },
+    {
+      "id": "2026-27-borussia-dortmund-vs-sport-club-freiburg",
+      "title": "Borussia Dortmund gegen Sport-Club Freiburg",
+      "meeting": "17. Spieltag",
+      "startsAt": "2027-01-16T14:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/17"
+    },
+    {
+      "id": "2026-27-eintracht-frankfurt-vs-fc-bayern-muenchen",
+      "title": "Eintracht Frankfurt gegen FC Bayern München",
+      "meeting": "17. Spieltag",
+      "startsAt": "2027-01-16T17:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/17"
+    },
+    {
+      "id": "2026-27-sv-werder-bremen-vs-sv-elversberg",
+      "title": "SV Werder Bremen gegen SV Elversberg",
+      "meeting": "17. Spieltag",
+      "startsAt": "2027-01-17T14:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/17"
+    },
+    {
+      "id": "2026-27-bayer-04-leverkusen-vs-fc-schalke-04",
+      "title": "Bayer 04 Leverkusen gegen FC Schalke 04",
+      "meeting": "17. Spieltag",
+      "startsAt": "2027-01-17T16:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/17"
+    },
+    {
+      "id": "2026-27-sv-werder-bremen-vs-sport-club-freiburg",
+      "title": "SV Werder Bremen gegen Sport-Club Freiburg",
+      "meeting": "18. Spieltag",
+      "startsAt": "2027-01-22T19:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/18"
+    },
+    {
+      "id": "2026-27-sc-paderborn-07-vs-1-fsv-mainz-05",
+      "title": "SC Paderborn 07 gegen 1. FSV Mainz 05",
+      "meeting": "18. Spieltag",
+      "startsAt": "2027-01-23T14:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/18"
+    },
+    {
+      "id": "2026-27-fc-schalke-04-vs-fc-augsburg",
+      "title": "FC Schalke 04 gegen FC Augsburg",
+      "meeting": "18. Spieltag",
+      "startsAt": "2027-01-23T14:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/18"
+    },
+    {
+      "id": "2026-27-borussia-moenchengladbach-vs-rb-leipzig",
+      "title": "Borussia Mönchengladbach gegen RB Leipzig",
+      "meeting": "18. Spieltag",
+      "startsAt": "2027-01-23T14:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/18"
+    },
+    {
+      "id": "2026-27-vfb-stuttgart-vs-fc-bayern-muenchen",
+      "title": "VfB Stuttgart gegen FC Bayern München",
+      "meeting": "18. Spieltag",
+      "startsAt": "2027-01-23T14:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/18"
+    },
+    {
+      "id": "2026-27-hamburger-sv-vs-borussia-dortmund",
+      "title": "Hamburger SV gegen Borussia Dortmund",
+      "meeting": "18. Spieltag",
+      "startsAt": "2027-01-23T17:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/18"
+    },
+    {
+      "id": "2026-27-eintracht-frankfurt-vs-1-fc-union-berlin",
+      "title": "Eintracht Frankfurt gegen 1. FC Union Berlin",
+      "meeting": "18. Spieltag",
+      "startsAt": "2027-01-24T14:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/18"
+    },
+    {
+      "id": "2026-27-bayer-04-leverkusen-vs-sv-elversberg",
+      "title": "Bayer 04 Leverkusen gegen SV Elversberg",
+      "meeting": "18. Spieltag",
+      "startsAt": "2027-01-24T16:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/18"
+    },
+    {
+      "id": "2026-27-tsg-hoffenheim-vs-1-fc-koeln",
+      "title": "TSG Hoffenheim gegen 1. FC Köln",
+      "meeting": "18. Spieltag",
+      "startsAt": "2027-01-24T18:30:00Z",
+      "source": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/18"
+    }
+  ]
+}

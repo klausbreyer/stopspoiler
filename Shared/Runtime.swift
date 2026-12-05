@@ -2,14 +2,15 @@ import Darwin
 import DeviceActivity
 import Foundation
 import ManagedSettings
+import SafariServices
 
 enum Runtime {
-    static let group = "group.de.klausbreyer.stopspoiler"
+    static let group = SafariRules.group
     static let heartbeat = DeviceActivityName("daily")
 
     // The app and monitor can wake together. Persist and apply the same locked snapshot.
     @discardableResult
-    static func update(at now: Date, simulated: Bool = false, fixture: Bool = false,
+    static func update(at now: Date, fixture: Bool = false,
                        mutate: (inout ProtectionState) throws -> Void = { _ in }) throws -> ProtectionState {
         guard let directory = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group) else {
             throw ProtectionError.storage
@@ -25,26 +26,58 @@ enum Runtime {
         if FileManager.default.fileExists(atPath: file.path) {
             state = try JSONDecoder().decode(ProtectionState.self, from: Data(contentsOf: file))
         } else {
-            guard let url = Bundle.main.url(forResource: "catalog", withExtension: "json") else {
-                throw ProtectionError.catalog
-            }
-            state = try ProtectionState(catalog: Catalog.read(Data(contentsOf: url)))
+            guard let directory = Bundle.main.resourceURL else { throw ProtectionError.catalog }
+            let bundled = try Catalog.load(from: directory) { try Data(contentsOf: $0) }
+            state = ProtectionState(catalog: bundled)
+            state.splitCatalog = true
         }
         let previous = state
+        if !fixture && state.splitCatalog != true {
+            guard let directory = Bundle.main.resourceURL else { throw ProtectionError.catalog }
+            state.advance(to: now)
+            state.replaceCatalog(with: try Catalog.load(from: directory) { try Data(contentsOf: $0) })
+            state.splitCatalog = true
+            state.fetchedAt = nil
+        }
         state.advance(to: now)
         try mutate(&state)
         state.advance(to: now)
         if previous != state || !FileManager.default.fileExists(atPath: file.path) {
             try JSONEncoder().encode(state).write(to: file, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
         }
-        if !simulated {
+        if !fixture {
             let store = ManagedSettingsStore(named: .init("stopspoiler"))
-            let domains = Set(state.active.flatMap(\.domains).map(WebDomain.init(domain:)))
-            let apps = Set(state.active.flatMap(\.apps).map { Application(bundleIdentifier: $0.id) })
-            store.webContent.blockedByFilter = domains.isEmpty ? nil : .specific(domains)
-            store.application.blockedApplications = apps.isEmpty ? nil : apps
+            // Remove the previous version's system web filter and bundle-ID restrictions.
+            store.webContent.blockedByFilter = nil
+            store.application.blockedApplications = nil
+            store.shield.applications = state.shieldedApps.isEmpty ? nil : state.shieldedApps
+            let rules = try SafariRules.data(for: state.safariDomains)
+            let url = try SafariRules.file("safari-rules.json")
+            if (try? Data(contentsOf: url)) != rules {
+                let receipt = try SafariRules.file("safari-applied.json")
+                if FileManager.default.fileExists(atPath: receipt.path) { try FileManager.default.removeItem(at: receipt) }
+                try rules.write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+            }
         }
         return state
+    }
+
+    // The provider reads the latest atomically published rules. Only acknowledge a
+    // completed reload, and retry when another process changed the rules mid-flight.
+    static func reloadSafari(completion: @escaping (Bool) -> Void) {
+        do {
+            let requested = try SafariRules.current()
+            let receipt = try SafariRules.file("safari-applied.json")
+            if (try? Data(contentsOf: receipt)) == requested { completion(true); return }
+            SFContentBlockerManager.reloadContentBlocker(withIdentifier: SafariRules.identifier) { error in
+                guard error == nil else { completion(false); return }
+                do {
+                    try requested.write(to: receipt, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+                    if try SafariRules.current() != requested { reloadSafari(completion: completion) }
+                    else { completion(true) }
+                } catch { completion(false) }
+            }
+        } catch { completion(false) }
     }
 
     // All sessions of a sport share its list. Once locked, only an action in the app can

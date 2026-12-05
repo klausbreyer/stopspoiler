@@ -1,37 +1,41 @@
 # StopSpoiler
 
-Eine native iPhone-App für alle, die Sport zeitversetzt anschauen. Du wählst deine Sportarten. StopSpoiler zeigt die Starts in deiner Zeitzone und sperrt die zugehörigen Websites und Apps, bis du die jeweilige Session freigibst.
+StopSpoiler schützt dich beim zeitversetzten Sportschauen auf dem iPhone. Du wählst deine Sportarten. Ab dem gelisteten Start blockiert die Safari-Erweiterung deren Websites. Optional schützt Bildschirmzeit genau die installierten Apps, die du für diese Sportart auswählst. Jede Session läuft bis zu deiner bewussten Freigabe.
 
-Für die Formel 1 enthält der Kalender das Grand-Prix-Qualifying und das Hauptrennen. Die erste Sperrliste umfasst `sky.de` und `the-race.com`. Training, Sprint-Qualifying und Sprint sind ausgenommen. Die Oberfläche zeigt ausschließlich Startzeiten und Veranstaltungsnamen.
+## Einrichten
 
-## Auf dem iPhone
+1. Tippe in der Zeitleiste auf den Schalter einer Sportart.
+2. Aktiviere den mitgelieferten **StopSpoiler-Inhaltsblocker** in den Safari-Erweiterungen. Unter iOS 18 und neuer findest du sie in **Einstellungen › Apps › Safari › Erweiterungen**, unter iOS 17 in **Einstellungen › Safari › Erweiterungen**. Ab iOS 26.2 öffnet die App die Erweiterungseinstellungen direkt. Aktiviere die Erweiterung in den gewünschten Safari-Profilen. Nach deiner Rückkehr prüft StopSpoiler ihren Status.
+3. Erlaube **Bildschirmzeit**, damit iOS den Monitor zum Start auch bei geschlossener App aufrufen kann. Wähle auf Wunsch einzelne Apps im iOS-Auswahldialog und bestätige deine Auswahl. Deine Auswahl gilt pro Sportart.
+4. Aktiviere den Schutz. Du kannst mit Safari allein starten. Wenn Safari ausgeschaltet ist und du Apps gewählt hast, bietet die App **Nur Apps schützen** an. Spätere Änderungen findest du bei der jeweiligen Sportart unter **Sperrliste und Termine**.
 
-1. Öffne `StopSpoiler.xcodeproj` in Xcode und wähle das Scheme **StopSpoiler**. Mindestversion ist iOS 17.
-2. Wähle dein verbundenes iPhone als Ziel und starte die App. Für einen eigenen Fork konfiguriere dein Signing-Team, eigene Bundle-IDs und dieselbe eigene App Group in beiden Targets und in `Shared/Runtime.swift`.
-3. Schalte Formel 1 ein und erlaube den Zugriff auf Bildschirmzeit. Beim Einschalten berücksichtigt die App auch bereits gestartete Sessions des heutigen Tages.
-4. Öffne nach dem Anschauen die Zeitleiste. **Freigeben** mit anschließender Bestätigung beendet den Schutz für diese Session. Überschneiden sich mehrere Sperren, bleibt eine gemeinsame Domain bis zur letzten Freigabe gesperrt.
+Beim Einschalten zählen bereits gestartete Sessions des heutigen Tages. Über **Freigeben › Jetzt freigeben** beendest du eine Session. Teilen sich mehrere aktive Sessions eine Website oder App, bleibt diese bis zur letzten Freigabe geschützt. StopSpoiler filtert die Navigation in Safari. Andere Browser bleiben nutzbar, sofern du sie nicht selbst als zu schützende App auswählst.
 
-Ein Device-Activity-Monitor wendet die Regeln beim Gerätegebrauch auch bei geschlossener App an. Das Ende der Übertragung hebt keine Sperre auf. iOS verwaltet den Webfilter und die Sperren der gelisteten Apps. Während ein Webfilter aktiv ist, deaktiviert iOS auch privates Surfen in Safari. Eine Domain sperrt die zugehörige native App nicht automatisch. Apps haben eigene Listeneinträge. [Apple zum Webfilter](https://developer.apple.com/documentation/managedsettings/webcontentsettings/blockedbyfilter-swift.property)
+## Unabhängige Sportlisten
 
-## Kalender und Sperrlisten beitragen
+| Liste | Enthaltene Starts | Safari-Websites |
+| --- | --- | --- |
+| [Formel 1](Catalog/sports/f1.json) | 2026, Grand-Prix-Qualifying und Hauptrennen | sky.de, the-race.com |
+| [Fußball, Bundesliga](Catalog/sports/bundesliga.json) | Saison 2026/27, Spieltage 11 bis 18 (72 Spiele) | sky.de, kicker.de |
 
-Bearbeite [Catalog/catalog.json](Catalog/catalog.json) und öffne einen Pull Request. Die App lädt diese Datei beim Öffnen direkt von GitHub, höchstens einmal in fünf Minuten. Ziehe die Zeitleiste zum sofortigen Aktualisieren nach unten. Ohne Verbindung nutzt sie die letzte gültige Kopie, bei der Erstinstallation den mitgelieferten Stand. Aktive Sperren überleben Neustarts und das Entfernen einer Session aus dem Kalender.
+Jede Liste hat eine eigene Datei. Für eine Änderung bestehender Sportarten reicht ein Pull Request für diese Datei. Für eine neue Sportart füge ihre ID in [Catalog/index.json](Catalog/index.json) und die Datei `Catalog/sports/<id>.json` hinzu. Die App lädt den Index und anschließend jede Datei direkt von GitHub Raw. Eine fehlerhafte Sportliste behält ihre letzte gültige Kopie. Beim ersten Start ohne Netz stehen die gebündelten Listen zur Verfügung. Zum Aktualisieren nach unten ziehen. `Catalog/catalog.json` ist der eingefrorene Stand für Build 1.
 
-- Jede Sportart hat eine stabile `id`, einen Anzeigenamen, `domains`, `apps` und `events`.
-- Websites sind kleingeschriebene Hostnamen ohne Protokoll oder Pfad. Eine native App erhält ein Objekt mit ihrer Bundle-ID als `id` und ihrem lesbaren `name`. Der Katalog unterstützt insgesamt bis zu 50 verschiedene Domains und 50 Apps.
-- Ein Termin enthält eine innerhalb der Sportart stabile `id`, `title`, `meeting`, `startsAt`, `endsAt` und eine offizielle HTTPS-`source`. Zeiten stehen in ISO 8601 mit Zeitzone. Behalte die ID bei Terminverschiebungen bei. Verwende keine Ergebnisdaten.
-- Der Importer liest Qualifying und Rennen aus dem offiziellen F1-Kalender und übernimmt den ausgewiesenen UTC-Offset jeder Veranstaltung. Führe `python3 Scripts/import-f1.py 2026` aus und prüfe den Diff. Andere Sportarten, Sperrlisten und andere Jahre bleiben dabei erhalten. Für eine neue Saison muss der Kalender ergänzt werden. [Offizieller F1-Kalender](https://www.formula1.com/en/racing/2026)
+- Vergib eine stabile Sport-ID und einen Namen. In `domains` stehen kleingeschriebene Hostnamen ohne Protokoll und Pfad. Die Sperre umfasst auch Subdomains.
+- Ein Eintrag in `events` braucht eine innerhalb seiner Sportart stabile `id`, `title`, `meeting`, `startsAt` und eine offizielle HTTPS-`source`. Nutze ISO-8601-Zeiten mit Zeitzone und behalte IDs bei Verschiebungen bei. `endsAt` ist optional und beendet keine Sperre.
+- Aktualisiere Formel 1 mit `python3 Scripts/import-f1.py 2026`. Der Importer schreibt ausschließlich die F1-Liste. Für die Bundesliga übernimmt die Liste die von der Liga bestätigten Anstoßzeiten. [F1-Kalender](https://www.formula1.com/en/racing/2026) · [Bundesliga-Ansetzungen](https://www.bundesliga.com/de/bundesliga/news/ansetzungen-spieltage-termine-zeitgenau-fans-24024)
 
-## Simulator und Tests
+## Entwickeln und testen
 
-Wähle einen iPhone-Simulator und starte **Product > Test**. Der UI-Test aktiviert die fiktive Sportart **Test**, wartet auf die Starts, startet die App neu, bricht eine Freigabe ab und gibt beide Sessions frei. Die Zustands-Tests prüfen überlappende Sperren, entfernte Kalendereinträge, Persistenz und ungültige Kataloge. Die [Testdaten](Tests/Fixtures/test.json) liegen außerhalb des Produktionskatalogs.
+Öffne `StopSpoiler.xcodeproj` und wähle das Scheme **StopSpoiler**. Die App unterstützt iPhones ab iOS 17. **Product › Test** prüft unter anderem die native Einrichtung, zeitgesteuerte Sperren, überlappende Sportlisten und die Safari-Regeln mit dem WebKit-Compiler. Der UI-Test verwendet die fiktive Sportart [Test](Tests/Fixtures/test.json).
 
-Der Debug-Build im Simulator bildet die Gerätesperre nach. Die App verwendet dieselben Kalender-, Zeit- und Freigaberegeln. Auf dem iPhone arbeitet sie mit Family Controls, Device Activity und Managed Settings. Prüfe dort insbesondere den Aufruf einer gesperrten Website in Safari bei geschlossener App und die Freigabe danach.
+Der normale Simulator-Build verwendet die echte Safari-Erweiterung und die iOS-Bildschirmzeit-Autorisierung. Für die Autorisierung kann Xcode im Simulator Face ID nachbilden. Nur die isolierte zeitgesteuerte Test-Fixture simuliert die Berechtigungen. Auf dem iPhone verwendet StopSpoiler den FamilyActivityPicker und speichert ausschließlich die ausgewählten ApplicationTokens. iOS steuert den Monitor beim Gerätegebrauch. Für einen Gerätetest prüfe einen Start bei geschlossener App und die Freigabe bei überlappenden Sessions.
 
-## TestFlight
+## Signierung und TestFlight
 
-Archiviere das Scheme **StopSpoiler** für ein generisches iOS-Gerät. Für die Distribution braucht der Account Holder das Family-Controls-Entitlement für **beide** Bundle-IDs, `de.klausbreyer.stopspoiler` und `de.klausbreyer.stopspoiler.monitor`. Verwende nach der Genehmigung aktualisierte Vertriebsprofile und lade das Archiv über den Xcode Organizer in App Store Connect. [Apples Antrag und Anleitung](https://developer.apple.com/documentation/familycontrols/requesting-the-family-controls-entitlement)
+Wähle ein registriertes iPhone und starte das Scheme über Xcode. Eigene Forks brauchen eigene Bundle-IDs und eine gemeinsame App Group für die App und beide Erweiterungen. Passe dazu auch die Identifier in `Shared/SafariRules.swift` und die Raw-URL in `Shared/Catalog.swift` an.
+
+Für TestFlight archivierst du das Release-Scheme für iOS. Der Account Holder benötigt die Family-Controls-Vertriebsfreigabe für `de.klausbreyer.stopspoiler` und `de.klausbreyer.stopspoiler.monitor`. Die Safari-Erweiterung `de.klausbreyer.stopspoiler.safari` verwendet die App Group. [Apples Anleitung](https://developer.apple.com/documentation/familycontrols/requesting-the-family-controls-entitlement)
 
 ## Datenschutz und Lizenz
 
-Sportauswahl, Sperren und Freigaben bleiben auf dem Gerät. Beim Kalenderabruf erhält GitHub die üblichen Verbindungsdaten wie die IP-Adresse. StopSpoiler sendet dabei weder deine Sportauswahl noch deinen Browserverlauf. Der Quellcode steht unter der [MIT-Lizenz](LICENSE).
+Deine App-Auswahl, aktiven Sessions und Freigaben bleiben im gemeinsamen Speicher auf dem Gerät. Der Kalenderabruf übermittelt an GitHub die üblichen Verbindungsdaten. Der Safari-Inhaltsblocker liefert deklarative Regeln und erhält keinen Browserverlauf. Der Quellcode steht unter der [MIT-Lizenz](LICENSE).
