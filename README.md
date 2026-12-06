@@ -6,6 +6,7 @@ StopSpoiler schützt dich beim zeitversetzten Sportschauen auf dem iPhone. Du w�
 
 1. Tippe in der Zeitleiste auf den Schalter einer Sportart.
 2. Aktiviere den mitgelieferten **StopSpoiler-Inhaltsblocker** in den Safari-Erweiterungen. Unter iOS 18 und neuer findest du sie in **Einstellungen › Apps › Safari › Erweiterungen**, unter iOS 17 in **Einstellungen › Safari › Erweiterungen**. Ab iOS 26.2 öffnet die App die Erweiterungseinstellungen direkt. Aktiviere die Erweiterung in den gewünschten Safari-Profilen. Nach deiner Rückkehr prüft StopSpoiler ihren Status.
+   Aktiviere dort auch **StopSpoiler Freigabe** und erlaube der Erweiterung den Zugriff auf die geschützten Websites. Beim Aufruf einer gesperrten Domain öffnet Safari die lokale Seite **Spoilerschutz aktiv**. **In StopSpoiler freigeben** zeigt die zugehörigen Sessions. Erst **Jetzt freigeben** beendet den Schutz für die gewählte Session. Ohne Freigabe-Erweiterung greift weiterhin die Safari-Standardsperre.
 3. Erlaube **Bildschirmzeit**, damit iOS den Monitor zum Start auch bei geschlossener App aufrufen kann. Wähle auf Wunsch einzelne Apps im iOS-Auswahldialog und bestätige deine Auswahl. Deine Auswahl gilt pro Sportart.
 4. Aktiviere den Schutz. Du kannst mit Safari allein starten. Wenn Safari ausgeschaltet ist und du Apps gewählt hast, bietet die App **Nur Apps schützen** an. Spätere Änderungen findest du bei der jeweiligen Sportart unter **Sperrliste und Termine**.
 
@@ -32,10 +33,10 @@ Der normale Simulator-Build verwendet die echte Safari-Erweiterung und die iOS-B
 
 ## Signierung und TestFlight
 
-Wähle ein registriertes iPhone und starte das Scheme über Xcode. Eigene Forks brauchen eigene Bundle-IDs und eine gemeinsame App Group für die App und beide Erweiterungen. Passe dazu auch die Identifier in `Shared/SafariRules.swift` und die Raw-URL in `Shared/Catalog.swift` an.
+Wähle ein registriertes iPhone und starte das Scheme über Xcode. Eigene Forks brauchen eigene Bundle-IDs und eine gemeinsame App Group für die App und alle drei Erweiterungen. Passe dazu auch die Identifier in `Shared/SafariRules.swift` und die Raw-URL in `Shared/Catalog.swift` an.
 
-Für TestFlight archivierst du das Release-Scheme für iOS. Der Account Holder benötigt die Family-Controls-Vertriebsfreigabe für `de.klausbreyer.stopspoiler` und `de.klausbreyer.stopspoiler.monitor`. Die Safari-Erweiterung `de.klausbreyer.stopspoiler.safari` verwendet die App Group. [Apples Anleitung](https://developer.apple.com/documentation/familycontrols/requesting-the-family-controls-entitlement)
+Für TestFlight archivierst du das Release-Scheme für iOS. Der Account Holder benötigt die Family-Controls-Vertriebsfreigabe für `de.klausbreyer.stopspoiler` und `de.klausbreyer.stopspoiler.monitor`. Inhaltsblocker (`de.klausbreyer.stopspoiler.safari`) und Freigabe-Erweiterung (`de.klausbreyer.stopspoiler.releasepage`) verwenden dieselbe App Group. [Apples Anleitung](https://developer.apple.com/documentation/familycontrols/requesting-the-family-controls-entitlement)
 
 ## Datenschutz und Lizenz
 
-Deine App-Auswahl, aktiven Sessions und Freigaben bleiben im gemeinsamen Speicher auf dem Gerät. Der Kalenderabruf übermittelt an GitHub die üblichen Verbindungsdaten. Der Safari-Inhaltsblocker liefert deklarative Regeln und erhält keinen Browserverlauf. Der Quellcode steht unter der [MIT-Lizenz](LICENSE).
+Deine App-Auswahl, aktiven Sessions und Freigaben bleiben im gemeinsamen Speicher auf dem Gerät. Der Kalenderabruf übermittelt an GitHub die üblichen Verbindungsdaten. Der Safari-Inhaltsblocker liefert deklarative Regeln. Die Freigabe-Erweiterung gleicht den aufgerufenen Host lokal mit aktiven Sperren ab. Sie speichert keine besuchten URLs und übermittelt sie an keinen Server. Der Quellcode steht unter der [MIT-Lizenz](LICENSE).

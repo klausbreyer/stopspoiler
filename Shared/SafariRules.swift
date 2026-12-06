@@ -4,6 +4,18 @@ enum SafariRules {
     static let group = "group.de.klausbreyer.stopspoiler"
     static let identifier = "de.klausbreyer.stopspoiler.safari"
 
+    static let releasePageIdentifier = "de.klausbreyer.stopspoiler.releasepage"
+
+    static func releaseDomain(from url: URL) -> String? {
+        guard url.scheme == "stopspoiler", url.host == "release", url.path.isEmpty,
+              url.user == nil, url.password == nil, url.port == nil,
+              let domain = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+                .queryItems?.first(where: { $0.name == "domain" })?.value?.lowercased(),
+              domain.range(of: #"^(?:[a-z0-9-]+\.)+[a-z]{2,63}$"#, options: .regularExpression) != nil
+        else { return nil }
+        return domain
+    }
+
     static func file(_ name: String) throws -> URL {
         guard let root = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group) else {
             throw CocoaError(.fileNoSuchFile)
