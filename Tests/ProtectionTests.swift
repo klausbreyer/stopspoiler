@@ -138,6 +138,38 @@ final class ProtectionTests: XCTestCase {
         XCTAssertEqual(state.selectedApps?["test"], [first, shared])
     }
 
+    func testReleaseLinkFindsOnlySessionsProtectingTheRequestedHost() throws {
+        let catalog = try fixture()
+        let sport = try XCTUnwrap(catalog.sports.first)
+        let event = try XCTUnwrap(sport.events.first)
+        var state = ProtectionState(catalog: catalog)
+        state.active = ["sky.de", "sport.sky.de", "kicker.de"].map {
+            ProtectionWindow(sportID: $0, sportName: $0, event: event, domains: [$0])
+        }
+        let url = try XCTUnwrap(URL(string: "stopspoiler://release?domain=Sport.Sky.de"))
+        let host = try XCTUnwrap(SafariRules.releaseDomain(from: url))
+        let matches = state.sessions(protecting: host)
+        XCTAssertEqual(matches.map(\.sportID), ["sky.de", "sport.sky.de"])
+        state.release(matches[0].id)
+        XCTAssertEqual(state.sessions(protecting: host).map(\.sportID), ["sport.sky.de"])
+        XCTAssertTrue(state.sessions(protecting: "notsky.de").isEmpty)
+        XCTAssertTrue(state.sessions(protecting: "sky.de.example.org").isEmpty)
+        for invalid in ["https://release?domain=sky.de", "stopspoiler://release", "stopspoiler://release?domain=sky.de/path"] {
+            XCTAssertNil(SafariRules.releaseDomain(from: try XCTUnwrap(URL(string: invalid))))
+        }
+    }
+
+    @MainActor
+    func testWebKitLoadsTheEmbeddedReleasePageExtension() async throws {
+        guard #available(iOS 18.4, *) else { throw XCTSkip("WebKit extension inspection requires iOS 18.4.") }
+        let plugins = try XCTUnwrap(Bundle.main.builtInPlugInsURL)
+        let bundle = try XCTUnwrap(Bundle(url: plugins.appendingPathComponent("SafariReleasePage.appex")))
+        let page = try await WKWebExtension(appExtensionBundle: bundle)
+        XCTAssertEqual(page.displayName, "StopSpoiler Freigabe")
+        XCTAssertTrue(page.hasBackgroundContent)
+        XCTAssertTrue(page.errors.isEmpty, "\(page.errors)")
+    }
+
     @MainActor
     func testWebKitCompilesScopedAndReleasedRules() async throws {
         for domains: Set<String> in [["sky.de", "the-race.com"], []] {

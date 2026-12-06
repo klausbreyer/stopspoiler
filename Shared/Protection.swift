@@ -25,6 +25,12 @@ struct ProtectionState: Codable, Equatable {
     var safariDomains: Set<String> { Set(active.flatMap(\.domains)) }
 
 
+    func sessions(protecting host: String) -> [ProtectionWindow] {
+        active.filter { window in
+            window.domains.contains { host == $0 || host.hasSuffix("." + $0) }
+        }
+    }
+
     var windows: [ProtectionWindow] {
         catalog.sports.flatMap { sport in
             sport.events.map { ProtectionWindow(sportID: sport.id, sportName: sport.name, event: $0,

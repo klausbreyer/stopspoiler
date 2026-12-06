@@ -1,0 +1,30 @@
+:root {
+    color-scheme: dark;
+    background: #000;
+    color: #fff;
+    font: 17px/1.45 -apple-system, BlinkMacSystemFont, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main {
+    width: min(100%, 440px);
+    min-height: 100svh;
+    margin: auto;
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+h1 { font-size: clamp(34px, 8vw, 52px); line-height: 1.04; letter-spacing: -.04em; margin: 12px 0; }
+p { margin: 0 0 24px; overflow-wrap: anywhere; }
+a {
+    display: block;
+    padding: 12px 18px;
+    min-height: 48px;
+    border-radius: 8px;
+    background: white;
+    color: black;
+    text-align: center;
+    font-weight: 650;
+    text-decoration: none;
+}

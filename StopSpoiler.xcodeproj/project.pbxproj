@@ -5,6 +5,183 @@
 	};
 	objectVersion = 56;
 	objects = {
+		15EF0A4BA9BDD5C42CCC37CB = {
+			isa = PBXFileReference;
+			lastKnownFileType = image.png;
+			path = Icon.png;
+			sourceTree = "<group>";
+		};
+		735C92B9B7A9424E3C39DDD2 = {
+			isa = PBXBuildFile;
+			fileRef = 15EF0A4BA9BDD5C42CCC37CB;
+		};
+		D3CF1294DB536F9B88799F19 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.app-extension;
+			includeInIndex = 0;
+			path = SafariReleasePage.appex;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		1876666398447D7B1C5D428A = {
+			isa = PBXBuildFile;
+			fileRef = D3CF1294DB536F9B88799F19;
+			settings = {
+				ATTRIBUTES = (RemoveHeadersOnCopy);
+			};
+		};
+		DE79E27083B126F09FAA73C5 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B478B503A5DD49CAA14F7B18;
+			proxyType = 1;
+			remoteGlobalIDString = E78D1FF1E5EDFAAC302DF96D;
+			remoteInfo = SafariReleasePage;
+		};
+		BE0947E3BC74B2E1CB415658 = {
+			isa = PBXTargetDependency;
+			target = E78D1FF1E5EDFAAC302DF96D;
+			targetProxy = DE79E27083B126F09FAA73C5;
+		};
+		5E518C5C74056F03151C89E6 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ReleasePageHandler.swift;
+			sourceTree = "<group>";
+		};
+		93E29B639513EB72FAED4D7B = {
+			isa = PBXBuildFile;
+			fileRef = 5E518C5C74056F03151C89E6;
+		};
+		C5A0E12B468B34A174EBCC6E = {
+			isa = PBXBuildFile;
+			fileRef = 2D39A1C9F3A9118563017BC0;
+		};
+		DA8DB597E5BD116DF6170B6A = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (93E29B639513EB72FAED4D7B, C5A0E12B468B34A174EBCC6E);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9DFB52DBED4E3A491DACC1F6 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E293B9527F19BFB7F7637344 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (544267A23642196AA85F8F7B, E91849F7B946E8253E8DE043, C561705B1D1FA3335D534544, 64DDBD6E847FAF0AB2AC6A1C, E8740B5AD1A648E4668A98F1, 735C92B9B7A9424E3C39DDD2);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F89B3D96F7B0177297549812 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = de.klausbreyer.stopspoiler.releasepage;
+				GENERATE_INFOPLIST_FILE = YES;
+				SKIP_INSTALL = YES;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks");
+				INFOPLIST_FILE = ReleasePage/Info.plist;
+				CODE_SIGN_ENTITLEMENTS = Safari/Safari.entitlements;
+				INFOPLIST_KEY_CFBundleDisplayName = "StopSpoiler Freigabe";
+				APPLICATION_EXTENSION_API_ONLY = YES;
+			};
+			name = Debug;
+		};
+		5CAF3E1E572F44CE249A5CD6 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = de.klausbreyer.stopspoiler.releasepage;
+				GENERATE_INFOPLIST_FILE = YES;
+				SKIP_INSTALL = YES;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks");
+				INFOPLIST_FILE = ReleasePage/Info.plist;
+				CODE_SIGN_ENTITLEMENTS = Safari/Safari.entitlements;
+				INFOPLIST_KEY_CFBundleDisplayName = "StopSpoiler Freigabe";
+				APPLICATION_EXTENSION_API_ONLY = YES;
+			};
+			name = Release;
+		};
+		ABC8D40829FACA30D612F55A = {
+			isa = XCConfigurationList;
+			buildConfigurations = (F89B3D96F7B0177297549812, 5CAF3E1E572F44CE249A5CD6);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E78D1FF1E5EDFAAC302DF96D = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = ABC8D40829FACA30D612F55A;
+			buildPhases = (DA8DB597E5BD116DF6170B6A, 9DFB52DBED4E3A491DACC1F6, E293B9527F19BFB7F7637344);
+			buildRules = ();
+			dependencies = ();
+			name = SafariReleasePage;
+			productName = SafariReleasePage;
+			productReference = D3CF1294DB536F9B88799F19;
+			productType = com.apple.product-type.app-extension;
+		};
+		E8E686993071E4D572C33880 = {
+			isa = PBXGroup;
+			children = (58C996BEF320F63E3B7A7273, E182303F34341B4644767745, 5C27006E28826FE98A98F287, 4E4BF2320DE478792813A0F9, 0A5F7796E934C4F78F3F35FB, 25B8FECFF55FFA0D07CA1B79, 15EF0A4BA9BDD5C42CCC37CB, 5E518C5C74056F03151C89E6);
+			path = ReleasePage;
+			sourceTree = "<group>";
+		};
+		58C996BEF320F63E3B7A7273 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = Info.plist;
+			sourceTree = "<group>";
+		};
+		E182303F34341B4644767745 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.json;
+			path = manifest.json;
+			sourceTree = "<group>";
+		};
+		544267A23642196AA85F8F7B = {
+			isa = PBXBuildFile;
+			fileRef = E182303F34341B4644767745;
+		};
+		5C27006E28826FE98A98F287 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.javascript;
+			path = background.js;
+			sourceTree = "<group>";
+		};
+		E91849F7B946E8253E8DE043 = {
+			isa = PBXBuildFile;
+			fileRef = 5C27006E28826FE98A98F287;
+		};
+		4E4BF2320DE478792813A0F9 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.javascript;
+			path = blocked.js;
+			sourceTree = "<group>";
+		};
+		C561705B1D1FA3335D534544 = {
+			isa = PBXBuildFile;
+			fileRef = 4E4BF2320DE478792813A0F9;
+		};
+		0A5F7796E934C4F78F3F35FB = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.html;
+			path = blocked.html;
+			sourceTree = "<group>";
+		};
+		64DDBD6E847FAF0AB2AC6A1C = {
+			isa = PBXBuildFile;
+			fileRef = 0A5F7796E934C4F78F3F35FB;
+		};
+		25B8FECFF55FFA0D07CA1B79 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.css;
+			path = blocked.css;
+			sourceTree = "<group>";
+		};
+		E8740B5AD1A648E4668A98F1 = {
+			isa = PBXBuildFile;
+			fileRef = 25B8FECFF55FFA0D07CA1B79;
+		};
 		7EC1E0C32D66C111AFF734C6 = {
 			isa = PBXFileReference;
 			lastKnownFileType = text.plist.entitlements;
@@ -220,7 +397,7 @@
 			isa = PBXCopyFilesBuildPhase;
 			dstPath = "";
 			dstSubfolderSpec = 13;
-			files = (792496CDF1C1B5B9AD44046C, A1532D821F52947E3A358AFF);
+			files = (792496CDF1C1B5B9AD44046C, A1532D821F52947E3A358AFF, 1876666398447D7B1C5D428A);
 			name = "Embed App Extensions";
 			buildActionMask = 2147483647;
 			runOnlyForDeploymentPostprocessing = 0;
@@ -254,6 +431,7 @@
 			buildSettings = {
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PRODUCT_BUNDLE_IDENTIFIER = de.klausbreyer.stopspoiler;
+				INFOPLIST_FILE = App/Info.plist;
 				GENERATE_INFOPLIST_FILE = YES;
 				SKIP_INSTALL = NO;
 				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks");
@@ -273,6 +451,7 @@
 			buildSettings = {
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PRODUCT_BUNDLE_IDENTIFIER = de.klausbreyer.stopspoiler;
+				INFOPLIST_FILE = App/Info.plist;
 				GENERATE_INFOPLIST_FILE = YES;
 				SKIP_INSTALL = NO;
 				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks");
@@ -298,7 +477,7 @@
 			buildConfigurationList = 232D44FF17269C4CAB572D92;
 			buildPhases = (DD2C43DFB34EFF7133D84B1A, 5ADDC5F9ADC7A19C7853A3B5, 4F9E716E14FE7A41F02E069E, CFFF27C96089B93150F3553B);
 			buildRules = ();
-			dependencies = (B90B6A50BA3C7509B450E448, 2D652169EEC5D71FD6BF04FB);
+			dependencies = (B90B6A50BA3C7509B450E448, BE0947E3BC74B2E1CB415658, 2D652169EEC5D71FD6BF04FB);
 			name = StopSpoiler;
 			productName = StopSpoiler;
 			productReference = 4B27588ABAF93A2CF49B0965;
@@ -712,13 +891,13 @@
 		};
 		FBDC4F23F93125BBEEAE800C = {
 			isa = PBXGroup;
-			children = (4B27588ABAF93A2CF49B0965, 7393BD0F4706F4AB39147E9E, 08E2AFA38D0C67410A671946, A6E7855CB1971175BD990EEF, 78249B452D4B259CEAA9E9C4);
+			children = (4B27588ABAF93A2CF49B0965, 7393BD0F4706F4AB39147E9E, 08E2AFA38D0C67410A671946, A6E7855CB1971175BD990EEF, 78249B452D4B259CEAA9E9C4, D3CF1294DB536F9B88799F19);
 			name = Products;
 			sourceTree = "<group>";
 		};
 		DC76E9F0C0006E8F919E0C51 = {
 			isa = PBXGroup;
-			children = (5CD1A383A7404637B55B9754, 952D2BB1A5B9DB6F16A62D7C, 630E8E788CE7A92641B5B042, 49FD95CD032EF842D70FF423, 3E3590AEE7FE71D5B110095C, BC7EB76B251822782DA55566, E29847E5B951D5733AA64869, D534E57AD1B058D5C8BD8F49, FBDC4F23F93125BBEEAE800C);
+			children = (5CD1A383A7404637B55B9754, 952D2BB1A5B9DB6F16A62D7C, 630E8E788CE7A92641B5B042, E8E686993071E4D572C33880, 49FD95CD032EF842D70FF423, 3E3590AEE7FE71D5B110095C, BC7EB76B251822782DA55566, E29847E5B951D5733AA64869, D534E57AD1B058D5C8BD8F49, FBDC4F23F93125BBEEAE800C);
 			sourceTree = "<group>";
 		};
 		6C54222416CD498C7D3B29AC = {
@@ -729,8 +908,8 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
-				MARKETING_VERSION = 1.1.0;
-				CURRENT_PROJECT_VERSION = 2;
+				MARKETING_VERSION = 1.2.0;
+				CURRENT_PROJECT_VERSION = 3;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = F9C2G96HYP;
 				CLANG_ENABLE_MODULES = YES;
@@ -749,8 +928,8 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
-				MARKETING_VERSION = 1.1.0;
-				CURRENT_PROJECT_VERSION = 2;
+				MARKETING_VERSION = 1.2.0;
+				CURRENT_PROJECT_VERSION = 3;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = F9C2G96HYP;
 				CLANG_ENABLE_MODULES = YES;
@@ -781,7 +960,7 @@
 			productRefGroup = FBDC4F23F93125BBEEAE800C;
 			projectDirPath = "";
 			projectRoot = "";
-			targets = (7639909C1177F401CFE6BBCD, 965439DB5F71542CFCB5F1F0, 23648455A8C1838F5776A20E, 05B68B92444E421C82B51E93, 8AC0F7BB8774DA0C646739E9);
+			targets = (7639909C1177F401CFE6BBCD, 965439DB5F71542CFCB5F1F0, 23648455A8C1838F5776A20E, 05B68B92444E421C82B51E93, 8AC0F7BB8774DA0C646739E9, E78D1FF1E5EDFAAC302DF96D);
 		};
 	};
 	rootObject = B478B503A5DD49CAA14F7B18;

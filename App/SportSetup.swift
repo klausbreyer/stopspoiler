@@ -33,19 +33,20 @@ struct SportSetup: View {
                     Text(sport.domains.joined(separator: ", ")).foregroundStyle(.secondary)
                     if !model.safariEnabled {
                         Text("Der Inhaltsblocker gehört zu StopSpoiler. Aktiviere ihn in den Safari-Erweiterungen für die Profile, die du nutzt.")
-                        if #available(iOS 26.2, *) {
-                            Button("Safari-Erweiterungen öffnen") {
-                                SFSafariSettings.openExtensionsSettings(forIdentifiers: [SafariRules.identifier]) { error in
-                                    settingsError = error?.localizedDescription
-                                }
-                            }
-                        } else {
-                            if #available(iOS 18, *) { Text("Einstellungen › Apps › Safari › Erweiterungen › StopSpoiler") }
-                            else { Text("Einstellungen › Safari › Erweiterungen › StopSpoiler") }
-                            Button("App-Einstellungen öffnen") { openURL(URL(string: UIApplication.openSettingsURLString)!) }
-                        }
-                        Button("Status prüfen") { model.reconcile() }
                     }
+                    Text("Aktiviere für die Freigabe aus Safari auch die Erweiterung „StopSpoiler Freigabe“ und erlaube ihr den Zugriff auf die geschützten Websites.")
+                    if #available(iOS 26.2, *) {
+                        Button("Safari-Erweiterungen öffnen") {
+                            SFSafariSettings.openExtensionsSettings(forIdentifiers: [SafariRules.identifier, SafariRules.releasePageIdentifier]) { error in
+                                settingsError = error?.localizedDescription
+                            }
+                        }
+                    } else {
+                        if #available(iOS 18, *) { Text("Einstellungen › Apps › Safari › Erweiterungen › StopSpoiler") }
+                        else { Text("Einstellungen › Safari › Erweiterungen › StopSpoiler") }
+                        Button("App-Einstellungen öffnen") { openURL(URL(string: UIApplication.openSettingsURLString)!) }
+                    }
+                    Button("Status prüfen") { model.reconcile() }
                     if let settingsError { Text(settingsError) }
                 }
                 Section {

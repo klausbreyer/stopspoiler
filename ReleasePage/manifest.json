@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "StopSpoiler Freigabe",
+  "description": "Öffnet bei geschützten Websites die Freigabe in StopSpoiler.",
+  "version": "1.0",
+  "permissions": [
+    "webNavigation",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "icons": {
+    "128": "Icon.png"
+  },
+  "action": {
+    "default_title": "StopSpoiler Freigabe"
+  }
+}
